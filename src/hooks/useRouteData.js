@@ -86,12 +86,12 @@ export function useRouteData() {
     byTrip.forEach((rows, tripId) => {
       const sorted = [...rows].sort((a, b) => parseInt(a.stop_sequence) - parseInt(b.stop_sequence))
 
-      // Compute trip total duration
-      const firstDep = parseTimeToSeconds(sorted[0]?.departure_time)
-      const lastArr = parseTimeToSeconds(sorted[sorted.length - 1]?.arrival_time)
-      if (firstDep != null && lastArr != null && lastArr > firstDep) {
+      // Compute trip total duration (T_total = t_last departure - t_first arrival)
+      const firstArr = parseTimeToSeconds(sorted[0]?.arrival_time)
+      const lastDep = parseTimeToSeconds(sorted[sorted.length - 1]?.departure_time)
+      if (firstArr != null && lastDep != null && lastDep > firstArr) {
         tripDurations.set(tripId, {
-          duration: lastArr - firstDep,
+          duration: lastDep - firstArr,
           route: sorted[0]?.short_name
         })
       }
