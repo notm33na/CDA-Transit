@@ -5,6 +5,7 @@ import RouteCard from './components/RouteCard'
 import ProcessMap from './components/ProcessMap'
 import StatsPanel from './components/StatsPanel'
 import Tooltip from './components/Tooltip'
+import ChatPanel from './components/ChatPanel'
 import { useRouteData } from './hooks/useRouteData'
 
 export default function App() {
@@ -31,6 +32,8 @@ export default function App() {
   const handleEdgeHover = useCallback((val) => {
     setTooltip(val)
   }, [])
+
+  const [activeTab, setActiveTab] = useState('stats')
 
   if (loading) {
     return (
@@ -66,7 +69,7 @@ export default function App() {
         {/* Left panel */}
         <div
           className="flex flex-col overflow-y-auto flex-shrink-0 p-2"
-          style={{ width: 168, borderRight: '1px solid rgba(255,255,255,0.07)' }}
+          style={{ width: 210, borderRight: '1px solid rgba(255,255,255,0.07)' }}
         >
           <AnimatePresence>
             {routes.map((route, i) => (
@@ -142,21 +145,52 @@ export default function App() {
 
         {/* Right panel */}
         <div
-          className="flex-shrink-0 overflow-hidden"
-          style={{ width: 280, borderLeft: '1px solid rgba(255,255,255,0.07)' }}
+          className="flex flex-col flex-shrink-0 overflow-hidden"
+          style={{ width: 380, borderLeft: '1px solid rgba(255,255,255,0.07)', background: 'rgba(5, 5, 10, 0.4)' }}
         >
-          <StatsPanel
-            edges={edges}
-            tripDurations={tripDurations || []}
-            selectedRoute={selectedRoute}
-            highlightedEdge={highlightedEdge}
-            onHighlightEdge={setHighlightedEdge}
-          />
+          {/* Tab Switcher */}
+          <div className="flex p-1 m-3 rounded-lg bg-black/40 border border-white/5">
+            <button
+              onClick={() => setActiveTab('stats')}
+              className={`flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all ${
+                activeTab === 'stats' 
+                  ? 'bg-gradient-to-r from-purple-600/20 to-red-600/20 text-white border border-white/10' 
+                  : 'text-text-muted hover:text-silver'
+              }`}
+            >
+              Network Stats
+            </button>
+            <button
+              onClick={() => setActiveTab('chat')}
+              className={`flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all ${
+                activeTab === 'chat' 
+                  ? 'bg-gradient-to-r from-purple-600/20 to-red-600/20 text-white border border-white/10' 
+                  : 'text-text-muted hover:text-silver'
+              }`}
+            >
+              Trip Planner
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-hidden">
+            {activeTab === 'stats' ? (
+              <StatsPanel
+                edges={edges}
+                tripDurations={tripDurations || []}
+                selectedRoute={selectedRoute}
+                highlightedEdge={highlightedEdge}
+                onHighlightEdge={setHighlightedEdge}
+              />
+            ) : (
+              <ChatPanel onRouteHighlight={(routeId) => handleSelectRoute(routeId)} isSidebar={true} />
+            )}
+          </div>
         </div>
       </div>
 
       <Tooltip tooltip={tooltip} />
     </div>
+
   )
 }
 
