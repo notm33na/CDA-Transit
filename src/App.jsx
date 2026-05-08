@@ -7,8 +7,17 @@ import StatsPanel from './components/StatsPanel'
 import Tooltip from './components/Tooltip'
 import ChatPanel from './components/ChatPanel'
 import { useRouteData } from './hooks/useRouteData'
+import PersonalRoute from './pages/PersonalRoute'
 
 export default function App() {
+  if (window.location.pathname === '/personal-route') {
+    return <PersonalRoute />
+  }
+
+  return <TransitDashboard />
+}
+
+function TransitDashboard() {
   const { loading, error, routes, nodes, edges, tripDurations, defaultBottleneckThreshold, formatDuration } = useRouteData()
 
   const [selectedRoute, setSelectedRoute] = useState(null)
