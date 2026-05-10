@@ -8,10 +8,14 @@ import Tooltip from './components/Tooltip'
 import ChatPanel from './components/ChatPanel'
 import { useRouteData } from './hooks/useRouteData'
 import PersonalRoute from './pages/PersonalRoute'
+import DawoodRoute from './pages/DawoodRoute'
 
 export default function App() {
   if (window.location.pathname === '/personal-route') {
     return <PersonalRoute />
+  }
+  if (window.location.pathname === '/my-route') {
+    return <DawoodRoute />
   }
 
   return <TransitDashboard />

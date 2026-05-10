@@ -773,6 +773,31 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.route-chip-fast {
+  color: #FAFAFA;
+  background: rgba(68, 207, 108, 0.24);
+  border: 1px solid rgba(68, 207, 108, 0.58);
+}
+
+.personal-route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 18px;
+  background: rgba(17, 17, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+}
+
+.personal-route-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C0C0C0;
+}
+
 .route-arrow {
   flex: 0 0 auto;
   color: #8E8E93;
