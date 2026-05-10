@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Route Map</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h2 { color: #333; }
+        .mermaid { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Bonus Task 6: Personal Route Map</h2>
+        <p><strong>PTCL I-10 (Home)</strong> to <strong>FAST University</strong></p>
+        
+        <!-- Mermaid Graph -->
+        <div class="mermaid">
+            flowchart LR
+                A["PTCL I-10 (Home)"] -->|1m 50s| B["IESCO"]
+                B -->|2m 00s| C["Kurang Road Stop"]
+                C -->|1m 45s| D["Mandi Morh"]
+                D -->|2m 50s| E["Sabzi Mandi"]
+                E -->|1m 40s| F["Metro CNC"]
+                F -->|2m 40s| G["IMC Hospital"]
+                G -->|2m 05s| H["PAEC General Hospital"]
+                H -->|2m 40s| I["FAST University"]
+
+                style A fill:#F44336,stroke:#D32F2F,stroke-width:2px,color:#fff
+                style I fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
+        </div>
+    </div>
+
+    <!-- Load Mermaid.js to render the graph -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
