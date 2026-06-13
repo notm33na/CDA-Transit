@@ -12,7 +12,7 @@ const SUGGESTIONS = [
 export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
   const [open, setOpen] = useState(!isSidebar)
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi! I'm your CDA Bus Transit assistant. Ask me about routes, schedules, or plan your trip! 🚌" },
+    { role: 'assistant', content: "Hi! I'm SafarAI, your Islamabad transit assistant. Ask me about routes, schedules, or plan your trip across the CDA bus network." },
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -43,7 +43,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
       const data = await res.json()
       
       if (data.error) {
-        console.error(`[TransitAI Error] ${data.error}:`, data.error_detail)
+        console.error(`[SafarAI Error] ${data.error}:`, data.error_detail)
         setMessages(p => [...p, { role: 'assistant', content: data.reply, isError: true }])
       } else {
         setMessages(p => [...p, { role: 'assistant', content: data.reply }])
@@ -52,7 +52,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
         }
       }
     } catch (err) {
-      console.error("[TransitAI Connection Error]:", err)
+      console.error("[SafarAI Connection Error]:", err)
       setMessages(p => [...p, {
         role: 'assistant',
         content: 'Could not reach the server. Make sure the backend is running and your API key is valid.',
@@ -69,7 +69,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
 
   const resetChat = () => {
     setMessages([
-      { role: 'assistant', content: "Hi! I'm your CDA Bus Transit assistant. Ask me about routes, schedules, or plan your trip! 🚌" },
+      { role: 'assistant', content: "Hi! I'm SafarAI, your Islamabad transit assistant. Ask me about routes, schedules, or plan your trip across the CDA bus network." },
     ])
     setInput('')
   }
@@ -81,9 +81,15 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
       {!isSidebar && (
         <div className="chat-header">
           <div className="chat-header-left">
-            <span className="chat-avatar">🚌</span>
+            <div className="chat-avatar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <circle cx="5" cy="5" r="2.5" fill="currentColor" />
+                <circle cx="19" cy="19" r="2.5" fill="currentColor" opacity="0.5" />
+                <path d="M5 7.5V12C5 14.2 6.8 16 9 16H15C17.2 16 19 14.2 19 12V16.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
             <div>
-              <div className="chat-title">Trip Planner</div>
+              <div className="chat-title">SafarAI</div>
               <div className="chat-status">
                 <span className="chat-dot" />
                 Powered by Gemini
@@ -92,12 +98,12 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
             <button onClick={resetChat} className="chat-close" title="New Chat">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
               </svg>
             </button>
             <button onClick={() => setOpen(false)} className="chat-close" title="Close">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
         </div>
@@ -108,13 +114,13 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
         <div className="chat-sidebar-header">
           <div className="chat-status" style={{ margin: 0 }}>
             <span className="chat-dot" />
-            Powered by Gemini
+            SafarAI · Powered by Gemini
           </div>
           <button onClick={resetChat} className="chat-new-btn" title="New Chat">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
             </svg>
-            New Chat
+            New
           </button>
         </div>
       )}
@@ -130,7 +136,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
           >
             <div 
               className="chat-bubble-text"
-              style={m.isError ? { border: '1px solid rgba(253, 29, 29, 0.4)', background: 'rgba(253, 29, 29, 0.05)' } : {}}
+              style={m.isError ? { border: '1px solid var(--amber)', background: 'var(--amber-glow)', color: 'var(--amber)' } : {}}
             >
               {m.role === 'assistant' ? (
                 <ReactMarkdown>{m.content}</ReactMarkdown>
@@ -176,7 +182,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
           disabled={!input.trim() || loading}
           className="chat-send"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
           </svg>
         </button>
@@ -194,11 +200,13 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
             onClick={() => setOpen(true)}
             className="chat-toggle"
             initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-            whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
-            title="Open Trip Planner"
+            whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+            title="Open SafarAI Trip Planner"
           >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5" cy="5" r="2.5" fill="var(--brand)" />
+              <circle cx="19" cy="19" r="2.5" fill="var(--brand)" opacity="0.5" />
+              <path d="M5 7.5V12C5 14.2 6.8 16 9 16H15C17.2 16 19 14.2 19 12V16.5" stroke="var(--brand)" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </motion.button>
         )}
@@ -220,4 +228,3 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
     </>
   )
 }
-

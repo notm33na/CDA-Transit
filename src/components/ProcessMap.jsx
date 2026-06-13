@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useCallback, useState, useMemo } from 'react'
 import * as d3 from 'd3'
 
-const ROUTE_COLORS = ['#833AB4', '#FD1D1D', '#C0C0C0', '#44CF6C', '#FF9500', '#0A84FF', '#FF375F', '#30D158']
+const ROUTE_COLORS = ['#10B981', '#8B5CF6', '#F59E0B', '#EC4899', '#06B6D4', '#F97316', '#6366F1', '#14B8A6']
 
 function getRouteColor(route, routes) {
   const idx = routes.findIndex(r => r.short_name === route)
@@ -91,7 +91,7 @@ export default function ProcessMap({
     const defs = svg.append('defs')
 
     ;['normal', 'bottleneck', 'fast'].forEach(kind => {
-      const color = kind === 'bottleneck' ? '#FF6B35' : kind === 'fast' ? '#44CF6C' : '#C0C0C0'
+      const color = kind === 'bottleneck' ? '#D97706' : kind === 'fast' ? '#0891B2' : '#94A3B8'
       defs.append('marker')
         .attr('id', `arrow-${kind}`)
         .attr('viewBox', '0 -5 10 10')
@@ -153,13 +153,13 @@ export default function ProcessMap({
 
     const chipGroups = edgeElements.append('g').attr('class', 'chip-group')
     chipGroups.append('rect').attr('rx', 5).attr('height', 16)
-      .attr('fill', 'rgba(10,10,20,0.92)')
-      .attr('stroke', 'rgba(255,255,255,0.15)').attr('stroke-width', 0.5)
+      .attr('fill', '#FFFFFF')
+      .attr('stroke', '#E2E8F0').attr('stroke-width', 1)
     const chipTexts = chipGroups.append('text')
       .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
       .attr('font-size', 10).attr('font-family', 'Inter, sans-serif')
-      .attr('font-weight', 500).attr('fill', '#C0C0C0')
-    chipGroups.append('circle').attr('r', 4).attr('fill', '#FF6B35')
+      .attr('font-weight', 500).attr('fill', '#334155')
+    chipGroups.append('circle').attr('r', 4).attr('fill', '#D97706')
 
     // ── Nodes ───────────────────────────────────────────────────────────────
     const nodeElements = g.append('g').attr('class', 'nodes')
@@ -181,15 +181,15 @@ export default function ProcessMap({
 
     nodeElements.filter(d => d.isShared)
       .append('rect').attr('class', 'pulse-ring').attr('rx', 10)
-      .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.5)').attr('stroke-width', 1.5)
+      .attr('fill', 'none').attr('stroke', 'rgba(5, 150, 105, 0.3)').attr('stroke-width', 1.5)
 
-    const nodeRects = nodeElements.append('rect').attr('rx', 8)
-      .attr('fill', '#1A1A2E').attr('stroke-width', 1.5)
+    const nodeRects = nodeElements.append('rect').attr('rx', 6)
+      .attr('fill', '#FFFFFF').attr('stroke-width', 1.5)
 
     const nodeTexts = nodeElements.append('text')
       .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
       .attr('font-size', 11).attr('font-family', 'Inter, sans-serif')
-      .attr('font-weight', 500).attr('fill', '#FAFAFA')
+      .attr('font-weight', 500).attr('fill', '#0F172A')
       .text(d => d.label)
 
     // Measure text → size rects
@@ -203,7 +203,7 @@ export default function ProcessMap({
       .attr('x', d => -nodeWidth(d) / 2).attr('y', -nodeHeight / 2)
       .attr('stroke', d => {
         const re = filteredEdges.filter(e => e.source === d.id || e.target === d.id)
-        return re.length ? getRouteColor(re[0].route, routes) : '#C0C0C0'
+        return re.length ? getRouteColor(re[0].route, routes) : '#CBD5E1'
       })
 
     nodeElements.select('.pulse-ring')
@@ -248,7 +248,7 @@ export default function ProcessMap({
         const isHL = highlighted && d.id === highlighted
         const sw = strokeScale(d.case_count)
         const animDur = Math.max(0.4, Math.min(3, d.avg_duration / 60))
-        el.attr('stroke', isHL ? '#FAFAFA' : isBottleneck ? '#FF6B35' : isFast ? '#44CF6C' : getRouteColor(d.route, routes))
+        el.attr('stroke', isHL ? '#059669' : isBottleneck ? '#D97706' : isFast ? '#0891B2' : getRouteColor(d.route, routes))
           .attr('stroke-width', isHL ? sw + 1.5 : sw)
           .attr('stroke-dasharray', '8 4')
           .attr('stroke-dashoffset', 0)
@@ -259,7 +259,7 @@ export default function ProcessMap({
 
       chipTexts.each(function(d) {
         d3.select(this).text(formatDur(d.avg_duration))
-          .attr('fill', d.avg_duration > bottleneckThreshold ? '#FF6B35' : '#C0C0C0')
+          .attr('fill', d.avg_duration > bottleneckThreshold ? '#D97706' : '#64748B')
       })
       chipTexts.each(function(d) {
         const w = this.getBBox().width + 10
@@ -267,7 +267,7 @@ export default function ProcessMap({
         d3.select(pg).select('rect').attr('width', w).attr('x', -w / 2)
         d3.select(pg).select('circle')
           .attr('cx', d.avg_duration > bottleneckThreshold ? w / 2 + 4 : -9999)
-          .attr('cy', 0)
+          .attr('cy', 0).attr('fill', '#D97706')
       })
     }
 
@@ -307,12 +307,12 @@ export default function ProcessMap({
         const src = d.source.id ?? d.source
         const tgt = d.target.id ?? d.target
         showTooltip(e, `
-          <div style="font-weight:600;color:#fff;margin-bottom:4px;font-size:12px">${src} → ${tgt}</div>
-          <div style="color:#8E8E93;font-size:11px;margin-bottom:2px">Route: <span style="color:#C0C0C0">${d.route}</span></div>
-          <div style="color:#8E8E93;font-size:11px;margin-bottom:2px">Avg: <span style="color:#fff;font-weight:600">${formatDur(d.avg_duration)}</span></div>
-          <div style="color:#8E8E93;font-size:11px;margin-bottom:2px">Min: <span style="color:#44CF6C;font-weight:500">${formatDur(d.min_duration)}</span></div>
-          <div style="color:#8E8E93;font-size:11px;margin-bottom:2px">Max: <span style="color:#FF6B35;font-weight:500">${formatDur(d.max_duration)}</span></div>
-          <div style="color:#8E8E93;font-size:11px">Trips: <span style="color:#fff;font-weight:600">${d.case_count}</span></div>
+          <div style="font-weight:600;color:#0F172A;margin-bottom:4px;font-size:12px">${src} → ${tgt}</div>
+          <div style="color:#64748B;font-size:11px;margin-bottom:2px">Route: <span style="color:#334155">${d.route}</span></div>
+          <div style="color:#64748B;font-size:11px;margin-bottom:2px">Avg: <span style="color:#0F172A;font-weight:600">${formatDur(d.avg_duration)}</span></div>
+          <div style="color:#64748B;font-size:11px;margin-bottom:2px">Min: <span style="color:#0891B2;font-weight:500">${formatDur(d.min_duration)}</span></div>
+          <div style="color:#64748B;font-size:11px;margin-bottom:2px">Max: <span style="color:#D97706;font-weight:500">${formatDur(d.max_duration)}</span></div>
+          <div style="color:#64748B;font-size:11px">Trips: <span style="color:#0F172A;font-weight:600">${d.case_count}</span></div>
         `)
         // Dim all other edges
         paths.attr('opacity', p => p === d ? 1 : 0.15)
@@ -328,8 +328,8 @@ export default function ProcessMap({
     nodeElements
       .on('mouseenter', function(e, d) {
         showTooltip(e, `
-          <div style="font-weight:600;color:#fff;font-size:12px;margin-bottom:${d.isShared ? 4 : 0}px">${d.label}</div>
-          ${d.isShared ? '<div style="color:#E8E8E8;font-size:11px">Shared stop (multi-route)</div>' : ''}
+          <div style="font-weight:600;color:#0F172A;font-size:12px;margin-bottom:${d.isShared ? 4 : 0}px">${d.label}</div>
+          ${d.isShared ? '<div style="color:#059669;font-size:11px">⬡ Transfer point</div>' : ''}
         `)
         d3.select(this).select('rect:not(.pulse-ring)')
           .attr('filter', 'url(#node-glow)').attr('stroke-width', 2.5)
@@ -385,7 +385,7 @@ export default function ProcessMap({
       {isSimulating && filteredNodes.length > 0 && (
         <div
           className="absolute inset-0 flex items-center justify-center"
-          style={{ background: 'rgba(10,10,15,0.65)', backdropFilter: 'blur(4px)', zIndex: 10 }}
+          style={{ background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(4px)', zIndex: 10 }}
         >
           <div className="spinner" />
         </div>

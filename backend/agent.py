@@ -3,12 +3,14 @@ LangGraph ReAct agent wired to Gemini 2.0 Flash with transit tools.
 """
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.prebuilt import create_react_agent
 from tools import find_route, get_schedule, get_route_info, search_stops
 
-load_dotenv()
+dotenv_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=dotenv_path)
 
 SYSTEM_PROMPT = """You are a CDA Bus Transit Trip Planner for Islamabad's public bus network.
 You help passengers plan their journeys using real schedule and route data.

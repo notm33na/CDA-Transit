@@ -5,36 +5,44 @@ export default function RouteCard({ route, isActive, onClick }) {
   return (
     <motion.div
       onClick={onClick}
-      className="glass-card cursor-pointer p-3 mb-2 relative overflow-hidden"
+      className="glass-card cursor-pointer p-3 mb-1.5 relative overflow-hidden"
       style={isActive ? {
-        borderLeft: '3px solid transparent',
-        borderImage: 'linear-gradient(135deg, #833AB4, #FD1D1D, #C0C0C0) 1',
-        background: 'rgba(20, 20, 32, 0.9)',
+        borderLeft: '2px solid var(--brand)',
+        background: 'var(--brand-glow)',
+        borderColor: undefined,
       } : {}}
-      whileHover={{ scale: 1.01, background: 'rgba(20, 20, 32, 0.7)' }}
+      whileHover={{ y: -1 }}
       whileTap={{ scale: 0.98 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.15 }}
+      transition={{ duration: 0.12 }}
     >
+      {/* Active indicator dot */}
       {isActive && (
         <div
-          className="absolute inset-0 opacity-5 pointer-events-none"
-          style={{ background: 'linear-gradient(135deg, #833AB4, #FD1D1D, #C0C0C0)' }}
+          className="absolute top-3 right-3 w-1.5 h-1.5 rounded-full"
+          style={{ background: 'var(--brand)', boxShadow: '0 0 6px var(--brand-glow)' }}
         />
       )}
-      <div className="gradient-text text-base font-bold mb-0.5">{route.short_name}</div>
-      <div className="text-xs text-text-muted leading-tight line-clamp-2 mb-1.5">{route.long_name}</div>
-      {route.direction && (
-        <div className="text-xs text-text-muted mb-1.5 italic">↔ {route.direction}</div>
-      )}
-      <div className="flex justify-between items-center">
-        <div className="text-center">
-          <div className="text-xs text-text-muted">Trips</div>
-          <div className="text-sm font-semibold text-silver tabular-nums">{route.total_trips || '—'}</div>
+
+      <div
+        className="font-display text-sm font-bold mb-0.5"
+        style={{ color: isActive ? 'var(--brand-dim)' : 'var(--text-1)', letterSpacing: '-0.01em' }}
+      >
+        {route.short_name}
+      </div>
+      <div className="text-[11px] text-text-muted leading-tight line-clamp-2 mb-2">
+        {route.long_name}
+      </div>
+
+      <div className="flex gap-4">
+        <div>
+          <div className="text-[10px] text-text-muted uppercase tracking-wider">Trips</div>
+          <div className="text-xs font-semibold tabular-nums" style={{ color: 'var(--text-2)' }}>
+            {route.total_trips || '—'}
+          </div>
         </div>
-        <div className="text-center">
-          <div className="text-xs text-text-muted">Headway</div>
-          <div className="text-sm font-semibold text-silver tabular-nums">
+        <div>
+          <div className="text-[10px] text-text-muted uppercase tracking-wider">Headway</div>
+          <div className="text-xs font-semibold tabular-nums" style={{ color: 'var(--text-2)' }}>
             {route.average_headway_min ? `${route.average_headway_min}m` : '—'}
           </div>
         </div>

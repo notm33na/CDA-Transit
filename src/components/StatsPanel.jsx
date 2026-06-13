@@ -8,11 +8,22 @@ function formatDur(s) {
   return `${m}m ${sec.toString().padStart(2, '0')}s`
 }
 
-function StatRow({ label, value }) {
+function StatRow({ label, value, accent }) {
   return (
     <div className="flex justify-between items-center py-1.5">
-      <span className="text-xs text-text-muted">{label}</span>
-      <span className="text-sm font-semibold tabular-nums" style={{ color: '#E8E8E8' }}>{value}</span>
+      <span className="text-[11px]" style={{ color: 'var(--text-3)' }}>{label}</span>
+      <span className="text-sm font-semibold tabular-nums" style={{ color: accent || 'var(--text-2)', fontFamily: "'Inter', monospace" }}>{value}</span>
+    </div>
+  )
+}
+
+function SectionIcon({ color, children }) {
+  return (
+    <div
+      className="flex items-center justify-center w-6 h-6 rounded-md flex-shrink-0"
+      style={{ background: `${color}15`, border: `1px solid ${color}25` }}
+    >
+      {children}
     </div>
   )
 }
@@ -56,27 +67,32 @@ export default function StatsPanel({ edges, tripDurations, selectedRoute, onHigh
     <AnimatePresence mode="wait">
       <motion.div
         key={selectedRoute ?? 'all'}
-        className="flex flex-col gap-3 h-full overflow-y-auto p-3"
-        initial={{ opacity: 0, y: 10 }}
+        className="flex flex-col gap-2.5 h-full overflow-y-auto p-3"
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.25 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.2 }}
       >
         {/* Card 1: Trip Duration */}
         <div className="glass-card p-3">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-base">⏱</span>
-            <span className="text-sm font-semibold text-text-primary">Trip Duration</span>
+            <SectionIcon color="#0891B2">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0891B2" strokeWidth="2.5" strokeLinecap="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </SectionIcon>
+            <span className="text-xs font-semibold" style={{ color: 'var(--text-1)' }}>Trip Duration</span>
           </div>
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8 }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 8 }}>
             {tripStats ? (
               <>
                 <StatRow label="Average" value={formatDur(tripStats.avg)} />
-                <StatRow label="Minimum" value={formatDur(tripStats.min)} />
-                <StatRow label="Maximum" value={formatDur(tripStats.max)} />
+                <StatRow label="Minimum" value={formatDur(tripStats.min)} accent="#0891B2" />
+                <StatRow label="Maximum" value={formatDur(tripStats.max)} accent="#D97706" />
               </>
             ) : (
-              <p className="text-xs text-text-muted text-center py-2">No trip data</p>
+              <p className="text-[11px] text-center py-2" style={{ color: 'var(--text-3)' }}>No trip data</p>
             )}
           </div>
         </div>
@@ -84,30 +100,37 @@ export default function StatsPanel({ edges, tripDurations, selectedRoute, onHigh
         {/* Card 2: Slowest Segments */}
         <div className="glass-card p-3">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-base">🔴</span>
-            <span className="text-sm font-semibold text-text-primary">Slowest Segments</span>
+            <SectionIcon color="#D97706">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </SectionIcon>
+            <span className="text-xs font-semibold" style={{ color: 'var(--text-1)' }}>Slowest Segments</span>
           </div>
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8 }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 8 }}>
             {topBottlenecks.length === 0 ? (
-              <p className="text-xs text-text-muted text-center py-2">No data</p>
+              <p className="text-[11px] text-center py-2" style={{ color: 'var(--text-3)' }}>No data</p>
             ) : topBottlenecks.map(e => (
               <div
                 key={e.id}
-                className="mb-3 cursor-pointer rounded-lg p-1.5 transition-all"
-                style={{ background: highlightedEdge === e.id ? 'rgba(255,107,53,0.1)' : 'transparent' }}
+                className="mb-2.5 cursor-pointer rounded-lg p-2 transition-all"
+                style={{
+                  background: highlightedEdge === e.id ? 'rgba(217, 119, 6, 0.06)' : 'transparent',
+                  border: highlightedEdge === e.id ? '1px solid rgba(217, 119, 6, 0.15)' : '1px solid transparent',
+                }}
                 onClick={() => onHighlightEdge(e.id === highlightedEdge ? null : e.id)}
               >
-                <div className="text-xs text-text-muted mb-0.5 truncate">
-                  <span className="text-silver-light">{e.source}</span>
-                  <span className="text-text-muted mx-1">→</span>
-                  <span className="text-silver-light">{e.target}</span>
+                <div className="text-[11px] mb-0.5 truncate" style={{ color: 'var(--text-3)' }}>
+                  <span style={{ color: 'var(--text-2)' }}>{e.source}</span>
+                  <span className="mx-1" style={{ color: 'var(--text-3)' }}>→</span>
+                  <span style={{ color: 'var(--text-2)' }}>{e.target}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tabular-nums" style={{ color: '#FF6B35' }}>
+                  <span className="text-sm font-bold tabular-nums" style={{ color: '#D97706' }}>
                     {formatDur(e.avg_duration)}
                   </span>
                 </div>
-                <div className="mt-1">
+                <div className="mt-1.5">
                   <div className="mini-bar" style={{ width: `${(e.avg_duration / maxDur) * 100}%` }} />
                 </div>
               </div>
@@ -118,30 +141,37 @@ export default function StatsPanel({ edges, tripDurations, selectedRoute, onHigh
         {/* Card 3: Busiest Segments */}
         <div className="glass-card p-3">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-base">📊</span>
-            <span className="text-sm font-semibold text-text-primary">Busiest Segments</span>
+            <SectionIcon color="#059669">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M18 20V10M12 20V4M6 20v-6" />
+              </svg>
+            </SectionIcon>
+            <span className="text-xs font-semibold" style={{ color: 'var(--text-1)' }}>Busiest Segments</span>
           </div>
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8 }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 8 }}>
             {topBusiest.length === 0 ? (
-              <p className="text-xs text-text-muted text-center py-2">No data</p>
+              <p className="text-[11px] text-center py-2" style={{ color: 'var(--text-3)' }}>No data</p>
             ) : topBusiest.map(e => (
               <div
                 key={e.id}
-                className="mb-3 cursor-pointer rounded-lg p-1.5 transition-all"
-                style={{ background: highlightedEdge === e.id ? 'rgba(131,58,180,0.1)' : 'transparent' }}
+                className="mb-2.5 cursor-pointer rounded-lg p-2 transition-all"
+                style={{
+                  background: highlightedEdge === e.id ? 'rgba(5, 150, 105, 0.06)' : 'transparent',
+                  border: highlightedEdge === e.id ? '1px solid rgba(5, 150, 105, 0.15)' : '1px solid transparent',
+                }}
                 onClick={() => onHighlightEdge(e.id === highlightedEdge ? null : e.id)}
               >
-                <div className="text-xs text-text-muted mb-0.5 truncate">
-                  <span className="text-silver-light">{e.source}</span>
-                  <span className="text-text-muted mx-1">→</span>
-                  <span className="text-silver-light">{e.target}</span>
+                <div className="text-[11px] mb-0.5 truncate" style={{ color: 'var(--text-3)' }}>
+                  <span style={{ color: 'var(--text-2)' }}>{e.source}</span>
+                  <span className="mx-1" style={{ color: 'var(--text-3)' }}>→</span>
+                  <span style={{ color: 'var(--text-2)' }}>{e.target}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tabular-nums text-silver">
+                  <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--text-1)' }}>
                     {e.case_count} trips
                   </span>
                 </div>
-                <div className="mt-1">
+                <div className="mt-1.5">
                   <div className="mini-bar-gradient" style={{ width: `${(e.case_count / maxCount) * 100}%` }} />
                 </div>
               </div>

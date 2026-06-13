@@ -50,10 +50,10 @@ function TransitDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen w-screen" style={{ background: '#0A0A0F' }}>
+      <div className="flex items-center justify-center h-screen w-screen" style={{ background: 'var(--bg)' }}>
         <div className="flex flex-col items-center gap-4">
           <div className="spinner" />
-          <p className="gradient-text text-sm font-semibold">Loading route data…</p>
+          <p className="text-sm font-semibold" style={{ color: 'var(--brand)' }}>Loading transit data…</p>
         </div>
       </div>
     )
@@ -61,19 +61,19 @@ function TransitDashboard() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-screen w-screen" style={{ background: '#0A0A0F' }}>
+      <div className="flex items-center justify-center h-screen w-screen" style={{ background: 'var(--bg)' }}>
         <div className="glass-card p-8 max-w-md text-center">
           <div className="text-3xl mb-3">⚠️</div>
-          <h2 className="text-white font-bold mb-2">Could not load data</h2>
-          <p className="text-text-muted text-sm mb-4">{error}</p>
-          <p className="text-text-muted text-xs">Place your <code className="text-silver">routes.csv</code> in <code className="text-silver">public/data/routes.csv</code> and refresh.</p>
+          <h2 className="font-display font-bold mb-2" style={{ color: 'var(--text-1)' }}>Could not load data</h2>
+          <p className="text-sm mb-4" style={{ color: 'var(--text-3)' }}>{error}</p>
+          <p className="text-xs" style={{ color: 'var(--text-3)' }}>Place your <code style={{ color: 'var(--brand)' }}>routes.csv</code> in <code style={{ color: 'var(--brand)' }}>public/data/routes.csv</code> and refresh.</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ background: '#0A0A0F' }}>
+    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ background: 'var(--bg)' }}>
       <div className="page-bg" />
 
       <TopNav />
@@ -82,7 +82,7 @@ function TransitDashboard() {
         {/* Left panel */}
         <div
           className="flex flex-col overflow-y-auto flex-shrink-0 p-2"
-          style={{ width: 210, borderRight: '1px solid rgba(255,255,255,0.07)' }}
+          style={{ width: 220, borderRight: '1px solid var(--border)' }}
         >
           <AnimatePresence>
             {routes.map((route, i) => (
@@ -107,17 +107,18 @@ function TransitDashboard() {
           {/* Controls bar */}
           <div
             className="flex items-center gap-4 px-4 py-2 flex-shrink-0"
-            style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}
+            style={{ borderBottom: '1px solid var(--border)' }}
           >
             <button
               onClick={handleResetZoom}
-              className="glass-card px-3 py-1.5 text-xs font-medium text-silver hover:text-white transition-colors"
+              className="glass-card px-3 py-1.5 text-xs font-medium transition-colors"
+              style={{ color: 'var(--text-2)' }}
             >
               Reset Zoom
             </button>
 
             <div className="flex items-center gap-2 flex-1 max-w-xs">
-              <span className="text-xs text-text-muted whitespace-nowrap">Bottleneck ≥</span>
+              <span className="text-xs whitespace-nowrap" style={{ color: 'var(--text-3)' }}>Bottleneck ≥</span>
               <input
                 type="range"
                 min={60}
@@ -125,17 +126,17 @@ function TransitDashboard() {
                 step={10}
                 value={threshold}
                 onChange={e => setBottleneckThreshold(Number(e.target.value))}
-                className="flex-1 accent-bottleneck"
-                style={{ accentColor: '#FF6B35' }}
+                className="flex-1"
+                style={{ accentColor: 'var(--amber)' }}
               />
-              <span className="text-xs font-mono tabular-nums text-silver whitespace-nowrap">{threshold}s</span>
+              <span className="text-xs font-mono tabular-nums whitespace-nowrap" style={{ color: 'var(--text-2)' }}>{threshold}s</span>
             </div>
 
             {/* Legend */}
             <div className="flex items-center gap-3 ml-auto">
-              <LegendItem color="#C0C0C0" label="Normal" />
-              <LegendItem color="#FF6B35" label="Bottleneck" />
-              <LegendItem color="#44CF6C" label="Fast" />
+              <LegendItem color="var(--text-3)" label="Normal" />
+              <LegendItem color="var(--amber)" label="Bottleneck" />
+              <LegendItem color="var(--cyan)" label="Fast" />
             </div>
           </div>
 
@@ -159,29 +160,31 @@ function TransitDashboard() {
         {/* Right panel */}
         <div
           className="flex flex-col flex-shrink-0 overflow-hidden"
-          style={{ width: 380, borderLeft: '1px solid rgba(255,255,255,0.07)', background: 'rgba(5, 5, 10, 0.4)' }}
+          style={{ width: 380, borderLeft: '1px solid var(--border)', background: 'var(--surface-raised)' }}
         >
           {/* Tab Switcher */}
-          <div className="flex p-1 m-3 rounded-lg bg-black/40 border border-white/5">
+          <div className="flex p-1 m-3 rounded-lg" style={{ background: 'var(--border)' }}>
             <button
               onClick={() => setActiveTab('stats')}
-              className={`flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all ${
-                activeTab === 'stats' 
-                  ? 'bg-gradient-to-r from-purple-600/20 to-red-600/20 text-white border border-white/10' 
-                  : 'text-text-muted hover:text-silver'
-              }`}
+              className="flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all"
+              style={
+                activeTab === 'stats'
+                  ? { background: 'var(--surface)', color: 'var(--brand)', border: '1px solid var(--border-hover)', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }
+                  : { color: 'var(--text-3)', border: '1px solid transparent' }
+              }
             >
               Network Stats
             </button>
             <button
               onClick={() => setActiveTab('chat')}
-              className={`flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all ${
-                activeTab === 'chat' 
-                  ? 'bg-gradient-to-r from-purple-600/20 to-red-600/20 text-white border border-white/10' 
-                  : 'text-text-muted hover:text-silver'
-              }`}
+              className="flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-md transition-all"
+              style={
+                activeTab === 'chat'
+                  ? { background: 'var(--surface)', color: 'var(--brand)', border: '1px solid var(--border-hover)', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }
+                  : { color: 'var(--text-3)', border: '1px solid transparent' }
+              }
             >
-              Trip Planner
+              SafarAI Planner
             </button>
           </div>
 
@@ -214,7 +217,7 @@ function LegendItem({ color, label }) {
         <line x1="0" y1="4" x2="24" y2="4" stroke={color} strokeWidth="2" strokeDasharray="4 2" />
         <polygon points="18,0 24,4 18,8" fill={color} />
       </svg>
-      <span className="text-xs text-text-muted">{label}</span>
+      <span className="text-xs" style={{ color: 'var(--text-3)' }}>{label}</span>
     </div>
   )
 }
