@@ -14,18 +14,16 @@ import uvicorn
 
 app = FastAPI(title="CDA Transit AI Trip Planner")
 
+
 app.add_middleware(
     CORSMiddleware,
-    # TODO: replace YOUR-VERCEL-APP with your real Vercel domain once deployed,
-    # or add it here after your first deploy.
     allow_origins=[
         "http://localhost:3000",
-        "https://YOUR-VERCEL-APP.vercel.app",
+        "https://cda-transit-two.vercel.app",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 class ChatMessage(BaseModel):
     role: str
