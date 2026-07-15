@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
 const SUGGESTIONS = [
   "How do I get from Khanna Pul to NUST?",
   "Which routes go through Faizabad?",
@@ -33,7 +35,7 @@ export default function ChatPanel({ onRouteHighlight, isSidebar = false }) {
     setLoading(true)
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: msg, history: messages.slice(-10) }),

@@ -3,6 +3,7 @@ FastAPI server for the CDA Transit AI Trip Planner.
 Exposes POST /api/chat for the React frontend.
 """
 
+import os
 import re
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +16,12 @@ app = FastAPI(title="CDA Transit AI Trip Planner")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # TODO: replace YOUR-VERCEL-APP with your real Vercel domain once deployed,
+    # or add it here after your first deploy.
+    allow_origins=[
+        "http://localhost:3000",
+        "https://YOUR-VERCEL-APP.vercel.app",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -93,5 +99,5 @@ async def health():
 
 
 if __name__ == "__main__":
-    # Must use string import for reload to work
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)
